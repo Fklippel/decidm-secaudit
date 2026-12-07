@@ -1,0 +1,16 @@
+services:
+  app:
+    image: decidim-test
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    depends_on: [db, redis]
+  worker:
+    image: decidim-test
+    command: bundle exec sidekiq
+    depends_on: [db, redis]
+  db:
+    image: postgres:16
+    volumes: [dbdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+volumes:
+  dbdata:

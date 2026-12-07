@@ -1,0 +1,13 @@
+services:
+  app:
+    env_file: hardened.env
+    volumes:
+      - ./hardened.rb:/code/config/initializers/zz_hardened.rb:ro
+  worker:
+    env_file: hardened.env
+  db:
+    env_file: hardened.env
+  proxy:
+    image: caddy:2
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    ports: ["127.0.0.1:3003:3003", "127.0.0.1:3004:80"]

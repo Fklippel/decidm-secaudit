@@ -1,0 +1,6 @@
+{
+  default_sni 127.0.0.1
+}
+https://127.0.0.1:3003 {
+  reverse_proxy app:3000
+}

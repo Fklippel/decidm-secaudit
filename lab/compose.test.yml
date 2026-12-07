@@ -1,0 +1,10 @@
+services:
+  app:
+    env_file: test.env
+    ports: ["127.0.0.1:3002:3000"]
+    volumes:
+      - ./insecure.rb:/code/config/initializers/zz_insecure.rb:ro
+  worker:
+    env_file: test.env
+  db:
+    env_file: test.env
