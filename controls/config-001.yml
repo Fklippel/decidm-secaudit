@@ -1,0 +1,13 @@
+id: config-001
+title: Rails runs in production with force_ssl enabled
+level: 1
+severity: high
+justification: Running outside production or without force_ssl weakens security defaults, error handling, and transport security.
+audit:
+  type: rails_eval
+  code: puts Rails.env.production? && Rails.application.config.force_ssl
+remediation: Run Decidim with RAILS_ENV=production and config.force_ssl = true enabled.
+asvs:
+  version: "5.0.0"
+  id: "14.1.1"
+  coverage: partial

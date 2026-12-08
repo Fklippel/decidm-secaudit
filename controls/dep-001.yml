@@ -1,0 +1,15 @@
+id: dep-001
+title: Ruby gems have no known advisories (bundler-audit)
+level: 1
+severity: high
+justification: Outdated gems with known vulnerabilities expose the application to exploitation.
+audit:
+  type: cmd_check
+  cwd: lab/build
+  command: ["bundler-audit", "check", "--update"]
+  expected_exit: 0
+remediation: Upgrade vulnerable gems in Gemfile.lock and re-run bundler-audit.
+asvs:
+  version: "5.0.0"
+  id: "14.2.1"
+  coverage: partial

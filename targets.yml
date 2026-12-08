@@ -1,0 +1,10 @@
+insecure:
+  http_url: http://127.0.0.1:3002
+  base_url: http://127.0.0.1:3002
+  verify_tls: true
+  container: lab-app-1
+hardened:
+  http_url: http://127.0.0.1:3004
+  base_url: https://127.0.0.1:3003
+  verify_tls: false 
+  container: hardened-app-1

@@ -1,0 +1,13 @@
+id: DEC-001
+title: HTTP requests are redirected to HTTPS
+level: 1
+severity: high
+justification: Over plain HTTP, passwords and session cookies can be read or changed in transit.
+audit:
+  type: https_redirect
+  path: /system
+remediation: Keep DECIDIM_FORCE_SSL enabled, or redirect all HTTP traffic at the reverse proxy.
+asvs:
+  version: "5.0.0"
+  id: "12.2.1"
+  coverage: partial
