@@ -1,0 +1,14 @@
+id: net-001
+title: Container publishes no unexpected ports on all interfaces
+level: 2
+severity: high
+justification: A published application port can be reached directly, bypassing the reverse proxy and TLS.
+audit:
+  type: cmd_check
+  command: ["sh", "-c", "out=$(docker port {container}) || exit 2; ! echo \"$out\" | grep -vE ':(80|443)$' | grep -E '0\\.0\\.0\\.0|\\[::\\]'"]
+  expected_exit: 0
+remediation: Remove the port mapping, or bind it to 127.0.0.1.
+asvs:
+  version: "5.0.0"
+  id: "13.4.5"
+  coverage: partial
